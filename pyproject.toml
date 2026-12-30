@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pytest-fixture-fanout"
+version = "1.0.0"
+description = "Find shared pytest fixture setups spread across xdist workers and compare scheduling strategies"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = ["pytest>=8.2,<10", "pluggy>=1.5"]
+authors = [{name = "Abdallah Mosulhy"}]
+keywords = ["pytest", "xdist", "fixtures", "testing", "profiling"]
+classifiers = ["Framework :: Pytest"]
+
+[project.optional-dependencies]
+xdist = ["pytest-xdist>=3.6,<4"]
+
+[project.urls]
+Repository = "https://github.com/abdallah-mosulhy/pytest-fixture-fanout"
+Issues = "https://github.com/abdallah-mosulhy/pytest-fixture-fanout/issues"
+
+[project.entry-points.pytest11]
+pytest_fixture_fanout = "pytest_fixture_fanout"
+
+[project.scripts]
+fixture-fanout = "fanout_report:main"
+
+[tool.setuptools]
+py-modules = ["pytest_fixture_fanout", "fanout_report"]
