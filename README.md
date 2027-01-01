@@ -1,8 +1,12 @@
-# pytest-fixture-fanout
+# Pytest Fixture Fanout · pytest-xdist fixture setup diagnostics
 
 **Which shared fixtures did pytest set up on more than one worker?** See the worker IDs, setup counts and setup time for each scope. Compare two xdist schedulers on the same suite before changing your CI configuration.
 
+[**Try the browser example ↗**](https://abdallah-mosulhy.github.io/kitfold-html/examples.html#pytest-fixture-fanout) · [Downloads](https://github.com/abdallah-mosulhy/pytest-fixture-fanout/releases/latest) · No sign-in
+
 [العربية](README_AR.md) · [Download the wheel and demo](https://github.com/abdallah-mosulhy/pytest-fixture-fanout/releases/latest) · [How grouping works](#how-grouping-works)
+
+[![Session fixture → Compare gw0 and gw1 → Two setups](walkthrough.gif)](https://abdallah-mosulhy.github.io/kitfold-html/examples.html#pytest-fixture-fanout)
 
 ```text
                  --dist=load                  --dist=loadfile
@@ -79,3 +83,8 @@ Keep the source revision and selection fixed. Moving a definition to another lin
 Run `python -m unittest` after installing the xdist extra. Tests include real subprocess runs with two workers, a deterministic nested timer test and 150 seeded aggregation checks.
 
 [MIT license](LICENSE)
+
+## Related tools
+
+- [Shard Replay](https://github.com/abdallah-mosulhy/shard-replay) — Compare parallel test schedules on saved Playwright runs.
+- [Actions Gap Map](https://github.com/abdallah-mosulhy/actions-gap-map) — See where time goes between GitHub Actions jobs.
